@@ -1,0 +1,28 @@
+{
+    "model": "GradientBoostingClassifier",
+    "hyperparameters": {
+        "n_estimators": 500,
+        "learning_rate": 0.01,
+        "max_depth": 3,
+        "min_samples_split": 2,
+        "min_samples_leaf": 4,
+        "subsample": 0.9,
+        "random_state": 42
+    },
+    "threshold": 0.020300000000000002,
+    "threshold_operator": ">",
+    "features": [
+        "Type",
+        "Air temperature",
+        "Process temperature",
+        "Rotational speed",
+        "Torque",
+        "Tool wear",
+        "Temperature difference",
+        "Mechanical power",
+        "Wear load"
+    ],
+    "fp_cost": 1000,
+    "fn_cost": 50000,
+    "selection_metric": "minimum_simulated_cost"
+}
