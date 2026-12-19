@@ -1,0 +1,6 @@
+Failure Type,Total Failures,Detected,Missed,Recall
+TWF,10,7,3,0.7
+HDF,29,29,0,1.0
+PWF,13,13,0,1.0
+OSF,16,16,0,1.0
+RNF,0,0,0,
