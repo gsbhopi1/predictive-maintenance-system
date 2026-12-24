@@ -1,11 +1,14 @@
 import joblib
 import json
+import shap
 
 from pathlib import Path
 from contextlib import asynccontextmanager
 from src.schemas import MachineInput
 from fastapi import FastAPI
 from src.features import create_features
+from src.explain import generate_explanation
+from fastapi import HTTPException
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
@@ -25,10 +28,23 @@ async def lifespan(app: FastAPI):
 
     print("Model and configuration loaded successfully.")
 
+    print("Initializing SHAP explainer...")
+
+    trained_model = app.state.model.named_steps["model"]
+
+    app.state.explainer = shap.TreeExplainer(
+        trained_model,
+        model_output="raw",
+        feature_perturbation="tree_path_dependent"
+    )
+
+    print("SHAP explainer initialized successfully.")
+
     yield
 
     print("Shutting down API...")
 
+    del app.state.explainer
     del app.state.model
     del app.state.config
 
@@ -83,4 +99,41 @@ def predict(data: MachineInput):
         "threshold": threshold,
         "prediction": prediction,
         "status": "Failure Alert" if prediction == 1 else "Normal"
+    }
+
+@app.post("/explain")
+def explain(data: MachineInput):
+
+    model = app.state.model
+    config = app.state.config
+    explainer = app.state.explainer
+
+    features = create_features(data)
+
+    features = features[config["features"]]
+
+    try:
+        explanation = generate_explanation(
+            model,
+            explainer,
+            features
+        )
+
+    except ValueError as error:
+        raise HTTPException(
+            status_code=500,
+            detail="Unable to generate a valid explanation."
+        ) from error
+
+    threshold = config["threshold"]
+
+    probability = explanation["model_probability"]
+
+    prediction = int(probability > threshold)
+
+    return {
+        "prediction": prediction,
+        "status": "Failure Alert" if prediction == 1 else "Normal",
+        "threshold": threshold,
+        **explanation
     }
