@@ -36,7 +36,7 @@ function Decision({ name, threshold, score }) {
       <span className={`rounded-full border px-3 py-1 text-xs font-semibold ${alert
         ? 'border-rose-400/25 bg-rose-400/10 text-rose-300'
         : 'border-emerald-400/25 bg-emerald-400/10 text-emerald-300'}`}>
-        {alert ? 'Failure Alert' : 'Normal'}
+        {alert ? 'Inspection Recommended' : 'Normal'}
       </span>
     </div>
   )

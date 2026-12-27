@@ -5,16 +5,19 @@ import shap
 from pathlib import Path
 from contextlib import asynccontextmanager
 from src.schemas import MachineInput
-from fastapi import FastAPI
+from fastapi import FastAPI, HTTPException
+from fastapi.staticfiles import StaticFiles
 from src.features import create_features
 from src.explain import generate_explanation
-from fastapi import HTTPException
+from src.advice import recommend_actions
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
 MODEL_PATH = BASE_DIR / "models" / "gradient_boosting_pipeline.joblib"
 
 CONFIG_PATH = BASE_DIR / "config" / "model_config.json"
+DIST_DIR = BASE_DIR / "frontend" / "dist"
+
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
@@ -55,11 +58,14 @@ app = FastAPI(
     lifespan=lifespan
 )
 
-@app.get("/")
-def home():
+def decision_details(features, probability, threshold):
+    # Compare the full score before rounding it for display.
+    alert = probability > threshold
     return {
-        "message": "Predictive Maintenance API",
-        "status": "Running"
+        "prediction": int(alert),
+        "threshold": threshold,
+        "status": "Inspection Recommended" if alert else "Normal",
+        "actions": recommend_actions(features, alert)
     }
 
 @app.get("/health")
@@ -90,15 +96,9 @@ def predict(data: MachineInput):
         model.predict_proba(features)[0, 1]
     )
 
-    threshold = config["threshold"]
-
-    prediction = int(probability > threshold)
-
     return {
         "failure_probability": probability,
-        "threshold": threshold,
-        "prediction": prediction,
-        "status": "Failure Alert" if prediction == 1 else "Normal"
+        **decision_details(features, probability, config["threshold"])
     }
 
 @app.post("/explain")
@@ -125,15 +125,16 @@ def explain(data: MachineInput):
             detail="Unable to generate a valid explanation."
         ) from error
 
-    threshold = config["threshold"]
-
-    probability = explanation["model_probability"]
-
-    prediction = int(probability > threshold)
-
     return {
-        "prediction": prediction,
-        "status": "Failure Alert" if prediction == 1 else "Normal",
-        "threshold": threshold,
+        **decision_details(features, explanation["model_probability"], config["threshold"]),
         **explanation
     }
+
+
+# Register the dashboard last so the API routes above take precedence.
+if (DIST_DIR / "index.html").is_file():
+    app.mount("/", StaticFiles(directory=DIST_DIR, html=True), name="dashboard")
+else:
+    @app.get("/")
+    def home():
+        return {"message": "Predictive Maintenance API", "status": "Running"}

@@ -13,11 +13,11 @@ const samples = {
 }
 
 const readings = [
-  { name: 'air_temperature', label: 'Air temperature', unit: 'K', positive: true },
-  { name: 'process_temperature', label: 'Process temperature', unit: 'K', positive: true },
-  { name: 'rotational_speed', label: 'Rotational speed', unit: 'rpm', integer: true },
-  { name: 'torque', label: 'Torque', unit: 'N·m' },
-  { name: 'tool_wear', label: 'Tool wear', unit: 'min', integer: true },
+  { name: 'air_temperature', label: 'Air temperature', unit: 'K', min: 290, max: 310 },
+  { name: 'process_temperature', label: 'Process temperature', unit: 'K', min: 300, max: 320 },
+  { name: 'rotational_speed', label: 'Rotational speed', unit: 'rpm', min: 1100, max: 2900, integer: true },
+  { name: 'torque', label: 'Torque', unit: 'N·m', min: 3, max: 80 },
+  { name: 'tool_wear', label: 'Tool wear', unit: 'min', min: 0, max: 260, integer: true },
 ]
 
 const fieldStyle = 'mt-2 block w-full min-w-0 rounded-lg border border-slate-700 bg-[#080d16] px-3 py-2.5 text-base font-medium text-slate-100 tabular-nums outline-none focus:border-cyan-400 focus:ring-2 focus:ring-cyan-400/20'
@@ -41,15 +41,15 @@ export default function MachineForm({ onAnalyze, onEdit, busy = false }) {
     event.preventDefault()
     // Inputs stay editable as strings. Send the five readings as JSON numbers.
     const payload = { product_type: values.product_type }
-    for (const { name, label, positive, integer } of readings) {
+    for (const { name, label, unit, min, max, integer } of readings) {
       const value = Number(values[name])
       let message = ''
       if (values[name] === '' || !Number.isFinite(value)) {
         message = 'Enter a number for ' + label.toLowerCase() + '.'
-      } else if (positive && value <= 0) {
-        message = label + ' must be above 0 K.'
-      } else if (value < 0 || (integer && !Number.isSafeInteger(value))) {
-        message = label + (integer ? ' must be a whole number of 0 or more.' : ' cannot be negative.')
+      } else if (value < min || value > max) {
+        message = `${label} must be between ${min} and ${max} ${unit}.`
+      } else if (integer && !Number.isInteger(value)) {
+        message = label + ' must be a whole number.'
       }
       if (message) {
         setError(message)
@@ -58,11 +58,16 @@ export default function MachineForm({ onAnalyze, onEdit, busy = false }) {
       }
       payload[name] = value
     }
+    if (payload.process_temperature <= payload.air_temperature) {
+      setError('Process temperature must be above air temperature.')
+      event.currentTarget.elements.namedItem('process_temperature').focus()
+      return
+    }
     onAnalyze(payload)
   }
 
   return (
-    <form onSubmit={submit}>
+    <form noValidate onSubmit={submit}>
       <fieldset disabled={busy} className="min-w-0 space-y-5 disabled:opacity-70">
         <legend className="sr-only">Machine operating conditions</legend>
 
@@ -88,7 +93,7 @@ export default function MachineForm({ onAnalyze, onEdit, busy = false }) {
             </select>
           </label>
 
-          {readings.map(({ name, label, unit, integer }) => (
+          {readings.map(({ name, label, unit, min, max, integer }) => (
             <label key={name} className="min-w-0 text-sm text-slate-300">
               <span className="flex justify-between gap-1">
                 {label}
@@ -99,7 +104,8 @@ export default function MachineForm({ onAnalyze, onEdit, busy = false }) {
                 name={name}
                 type="number"
                 required
-                min={0}
+                min={min}
+                max={max}
                 step={integer ? 1 : 'any'}
                 value={values[name] ?? ''}
                 onChange={changeField}

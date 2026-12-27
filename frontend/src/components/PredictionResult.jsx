@@ -3,6 +3,7 @@ import RiskGauge from './RiskGauge'
 
 export default function PredictionResult({ result, busy, error }) {
   const alert = result?.prediction === 1
+  const reason = result?.feature_contributions?.find(item => item.shap_value > 0)
   const statusStyle = alert
     ? 'border-rose-400/25 bg-rose-400/10 text-rose-300'
     : 'border-emerald-400/25 bg-emerald-400/10 text-emerald-300'
@@ -35,6 +36,13 @@ export default function PredictionResult({ result, busy, error }) {
                 Alert threshold <strong className="font-mono text-white">{(result.threshold * 100).toFixed(2)}%</strong>
               </p>
               <p className="text-xs text-slate-400">The white mark shows the alert threshold.</p>
+              {alert && reason && (
+                <p className="text-sm text-slate-200"><strong>{reason.feature}</strong> raised the model’s score the most for this reading.</p>
+              )}
+              <div className="max-w-sm text-sm text-slate-200">
+                <p className="font-semibold">Suggestions from preset rules</p>
+                {result.actions?.map(action => <p key={action}>{action}</p>)}
+              </div>
             </>
           ) : (
             <>

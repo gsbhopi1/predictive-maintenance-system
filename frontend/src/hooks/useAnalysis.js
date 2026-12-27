@@ -26,7 +26,7 @@ export function useAnalysis() {
       if (pending.current !== controller) return
       controller.abort()
       pending.current = null
-      setState({ ...idle, error: 'The API took longer than 20 seconds. Check FastAPI and retry.' })
+      setState({ ...idle, error: 'Analysis took longer than 20 seconds. Please try again.' })
     }, 20000)
 
     try {
@@ -37,7 +37,7 @@ export function useAnalysis() {
     } catch (error) {
       if (pending.current !== controller || controller.signal.aborted) return
       const message = error instanceof TypeError
-        ? 'Cannot reach the API. Check that FastAPI is running and retry.'
+        ? 'Cannot reach the analysis service. Please try again.'
         : error.message
       setState({ ...idle, error: message })
     } finally {
