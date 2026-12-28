@@ -6,7 +6,7 @@ export default function RiskGauge({ result }) {
   const color = alert ? '#fb7185' : '#34d399'
 
   return (
-    <svg className="mx-auto w-full max-w-[340px]" viewBox="0 0 336 184" aria-hidden="true">
+    <svg className="mx-auto w-full max-w-[clamp(21.25rem,23vw,25rem)]" viewBox="0 0 336 184" aria-hidden="true">
       {Array.from({ length: 41 }, (_, i) => (
         <line key={i} x1="11" x2={i % 5 === 0 ? 19 : 15} y1="156" y2="156"
           stroke={i % 5 === 0 ? '#94a3b8' : '#475569'} strokeWidth="1.5"

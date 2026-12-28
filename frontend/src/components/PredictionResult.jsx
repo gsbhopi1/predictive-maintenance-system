@@ -10,7 +10,7 @@ export default function PredictionResult({ result, busy, error }) {
 
   return (
     <div aria-live="polite" aria-atomic="true"
-      className="flex min-h-[330px] flex-col items-center justify-center gap-4 text-center">
+      className="flex flex-1 flex-col items-center justify-center gap-4 text-center">
       {error ? (
         <>
           <TriangleAlert className="text-amber-400" size={36} aria-hidden="true" />
@@ -39,7 +39,7 @@ export default function PredictionResult({ result, busy, error }) {
               {alert && reason && (
                 <p className="text-sm text-slate-200"><strong>{reason.feature}</strong> raised the model’s score the most for this reading.</p>
               )}
-              <div className="max-w-sm text-sm text-slate-200">
+              <div className="max-w-lg text-sm text-slate-200">
                 <p className="font-semibold">Suggestions from preset rules</p>
                 {result.actions?.map(action => <p key={action}>{action}</p>)}
               </div>
@@ -47,7 +47,7 @@ export default function PredictionResult({ result, busy, error }) {
           ) : (
             <>
               <p className="font-medium text-slate-200">Awaiting analysis</p>
-              <p className="max-w-sm text-sm text-slate-400">Enter readings or choose a sample, then select Analyze machine.</p>
+              <p className="max-w-md text-sm text-slate-400">Enter readings or choose a sample, then select Analyze machine.</p>
             </>
           )}
         </>

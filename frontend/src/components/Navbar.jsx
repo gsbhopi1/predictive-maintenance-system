@@ -11,7 +11,7 @@ function Navbar({ activePage, setActivePage }) {
   return (
     <header className="bg-[#0d1421] border-b border-slate-800">
 
-      <div className="max-w-7xl mx-auto px-6 py-5 flex flex-wrap items-center justify-between gap-5">
+      <div className="page-shell flex flex-wrap items-center justify-between gap-4 py-4 sm:py-5">
 
         {/* Logo and Title */}
         <div className="flex items-center gap-3">
@@ -20,25 +20,26 @@ function Navbar({ activePage, setActivePage }) {
             <Activity className="text-cyan-400" size={26} />
           </div>
 
-          <h1 className="text-xl font-bold tracking-tight">
+          <div className="text-xl font-bold tracking-tight">
             Predictive
             <span className="text-cyan-400"> Maintenance</span>
-          </h1>
+          </div>
 
         </div>
 
         {/* Navigation Buttons */}
-        <nav className="flex flex-wrap items-center gap-2">
+        <nav aria-label="Main" className="grid w-full grid-cols-3 gap-1 sm:flex sm:w-auto sm:gap-2">
 
           {navItems.map((item) => (
 
             <button
               key={item}
+              aria-current={activePage === item ? "page" : undefined}
               onClick={() => setActivePage(item)}
-              className={`px-4 py-2 rounded-lg text-sm font-medium cursor-pointer transition-colors ${
+              className={`min-h-11 cursor-pointer rounded-lg px-1 py-2 text-xs font-medium transition-colors focus-visible:outline-cyan-400 sm:min-h-0 sm:px-4 sm:text-sm ${
                 activePage === item
                   ? "bg-cyan-500/10 text-cyan-400"
-                  : "text-slate-400 hover:text-white"
+                  : "text-slate-400"
               }`}
             >
               {item}

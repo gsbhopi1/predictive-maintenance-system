@@ -12,7 +12,7 @@ function Dashboard() {
       {/* Dashboard Header */}
 
       <div>
-        <h1 className="text-3xl font-bold tracking-tight">
+        <h1 className="text-3xl font-bold tracking-tight 2xl:text-4xl">
           Machine Health Dashboard
         </h1>
 
@@ -23,11 +23,11 @@ function Dashboard() {
 
       {/* Dashboard Grid */}
 
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-2 2xl:gap-8">
 
         {/* Machine Input Panel */}
 
-        <div className="bg-[#0d1421] border border-slate-800 rounded-2xl p-6">
+        <div className="flex min-w-0 flex-col rounded-2xl border border-slate-800 bg-[#0d1421] p-4 sm:p-6 2xl:p-8">
 
           <div className="flex items-center gap-3 mb-6">
 
@@ -54,7 +54,7 @@ function Dashboard() {
 
         {/* Prediction Result Panel */}
 
-        <div className="bg-[#0d1421] border border-slate-800 rounded-2xl p-6">
+        <div className="flex min-w-0 flex-col rounded-2xl border border-slate-800 bg-[#0d1421] p-4 sm:p-6 2xl:p-8">
 
           <div className="flex items-center gap-3 mb-6">
 

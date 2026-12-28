@@ -16,7 +16,7 @@ function App() {
         setActivePage={setActivePage}
       />
 
-      <main className="max-w-7xl mx-auto px-6 py-8">
+      <main className="page-shell py-6 sm:py-8 2xl:py-10">
 
         {activePage === "Dashboard" && <Dashboard />}
 

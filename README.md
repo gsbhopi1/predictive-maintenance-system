@@ -1,5 +1,9 @@
 # Predictive Maintenance System
 
+**[Open the live dashboard](https://predictive-maintenance-system-1c9o.onrender.com/)** · [Explore the API](https://predictive-maintenance-system-1c9o.onrender.com/docs)
+
+Choose **High load** and click **Analyze machine** to see a 99.22% score and the readings that contributed to it. The first visit after a period of inactivity may take about a minute.
+
 A React dashboard and FastAPI service estimate the risk of a machine failure at the current reading. Enter six operating values, see why the Gradient Boosting model assigned its score, and explore how a different alert threshold would change the decision.
 
 **Try this example.** Open **Model Information** and select **Threshold case**. Test row 3858 scored 4.17%. The 50% cutoff gives **Normal** and the 2.03% cutoff gives **Inspection Recommended**. The record has no failure, so the second decision is a false alarm.

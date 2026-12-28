@@ -20,7 +20,7 @@ const readings = [
   { name: 'tool_wear', label: 'Tool wear', unit: 'min', min: 0, max: 260, integer: true },
 ]
 
-const fieldStyle = 'mt-2 block w-full min-w-0 rounded-lg border border-slate-700 bg-[#080d16] px-3 py-2.5 text-base font-medium text-slate-100 tabular-nums outline-none focus:border-cyan-400 focus:ring-2 focus:ring-cyan-400/20'
+const fieldStyle = 'mt-2 block w-full min-w-0 rounded-lg border border-slate-700 bg-[#080d16] h-12 px-3 text-base 2xl:h-13 2xl:px-4 font-medium text-slate-100 tabular-nums outline-none focus:border-cyan-400 focus:ring-2 focus:ring-cyan-400/20'
 
 export default function MachineForm({ onAnalyze, onEdit, busy = false }) {
   const [values, setValues] = useState({ product_type: 'M' })
@@ -68,14 +68,14 @@ export default function MachineForm({ onAnalyze, onEdit, busy = false }) {
 
   return (
     <form noValidate onSubmit={submit}>
-      <fieldset disabled={busy} className="min-w-0 space-y-5 disabled:opacity-70">
+      <fieldset disabled={busy} className="min-w-0 space-y-5 disabled:opacity-70 2xl:space-y-6">
         <legend className="sr-only">Machine operating conditions</legend>
 
         <div className="flex flex-wrap items-center gap-2">
-          <span className="mr-1 text-xs font-medium uppercase tracking-wider text-slate-400">Samples</span>
+          <span className="mr-1 hidden text-xs font-medium uppercase sm:inline tracking-wider text-slate-400">Samples</span>
           {Object.entries(samples).map(([label, sample]) => (
             <button key={label} type="button" onClick={() => update(sample)}
-              className="cursor-pointer rounded-md border border-slate-700 px-3 py-1.5 text-sm text-cyan-300 hover:border-cyan-500 hover:bg-cyan-400/10 focus-visible:outline-2 focus-visible:outline-cyan-300">
+              className="cursor-pointer rounded-md border border-slate-700 px-2 py-2 text-sm sm:px-3 text-cyan-300 hover:border-cyan-500 hover:bg-cyan-400/10 focus-visible:outline-2 focus-visible:outline-cyan-300">
               {label}
             </button>
           ))}
@@ -85,7 +85,7 @@ export default function MachineForm({ onAnalyze, onEdit, busy = false }) {
           </button>
         </div>
 
-        <div className="grid grid-cols-1 gap-x-4 gap-y-5 sm:grid-cols-2">
+        <div className="grid grid-cols-1 gap-x-4 gap-y-5 sm:grid-cols-2 2xl:gap-6">
           <label className="min-w-0 text-sm text-slate-300">
             Product type
             <select className={fieldStyle} name="product_type" value={values.product_type} onChange={changeField}>

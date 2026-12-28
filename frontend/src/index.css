@@ -1,5 +1,17 @@
 @import "tailwindcss";
 
+/* Rem-based text and controls grow from 16px at 1280 to 18px at 1920
+   with the browser's default font size. Respect the user's own text size. */
+:root {
+  font-size: clamp(100%, 75% + 0.3125vw, 112.5%);
+}
+
+/* Keep all three pages and the header aligned, even on ultrawide displays. */
+.page-shell {
+  width: min(90rem, 100% - 2 * clamp(1rem, 3vw, 3rem));
+  margin-inline: auto;
+}
+
 body {
   margin: 0;
   background-color: #080d16;
